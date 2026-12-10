@@ -1470,7 +1470,7 @@ renderSetup();go(1);boot();
     <div class="brand"><div class="brand-mark" aria-hidden="true">ス</div><div><h1>スタンプ工房</h1><small>フォロワー限定プレゼント</small></div></div>
     <p id="gateMsg" class="gate-msg"></p>
     <div id="gateForm" class="gate-form" hidden>
-      <label class="f">合言葉<input type="text" id="gateInput" autocomplete="off" placeholder="InstagramのDMでお届けした合言葉"></label>
+      <label class="f">合言葉<input type="text" id="gateInput" autocomplete="off" placeholder="オープンチャットで発表された合言葉"></label>
       <button class="btn primary big" type="button" id="gateBtn">はじめる</button>
       <p class="warnline" id="gateErr" hidden></p>
     </div>
@@ -1496,9 +1496,9 @@ renderSetup();go(1);boot();
   const g=document.getElementById('gate');g.hidden=false;document.body.style.overflow='hidden';
   const oc=window.__OC||'';if(oc){document.getElementById('gateOc').href=oc;document.getElementById('gateOcWrap').hidden=false}
   const now=Date.now(),msg=document.getElementById('gateMsg');
-  if(now<OPEN){msg.textContent='12/12(土)21:00から配布します。\n合言葉はInstagramのDMでお届けします。'}
+  if(now<OPEN){msg.textContent='12/12(土)21:00から配布します。\n合言葉はLINEオープンチャットで発表しています。'}
   else if(now>=CLOSE){msg.textContent='配布は終了しました。';}
-  else{msg.textContent='InstagramのDMでお届けした合言葉を入れてください。';document.getElementById('gateForm').hidden=false}
+  else{msg.textContent='LINEオープンチャットで発表された合言葉を入れてください。';document.getElementById('gateForm').hidden=false}
   const norm=s=>[...s.normalize('NFKC').replace(/\s+/g,'').toLowerCase()].map(c=>c>='ァ'&&c<='ヶ'?String.fromCharCode(c.charCodeAt(0)-0x60):c).join('');
   const hex=async s=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
   const tryIt=async()=>{const err=document.getElementById('gateErr');
